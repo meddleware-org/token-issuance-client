@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.18] - 2026-12-06
+
+### Changed
+- The bundled coin template is `@meddleware/token-issuance-template-sui` 1.0.15: its Move source and scripts are commented line by line,
+  so generated coin packages carry the comments and `sourceSha256` moved. The bytecode is unchanged (same module hash).
+
 ## [0.0.17] - 2026-11-27
 
 ### Changed
