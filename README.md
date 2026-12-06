@@ -38,7 +38,7 @@ const result = await deployToken({
   sender,
   feeMist: 0n,
   feeTreasury,
-  gasBudget: 500_000_000n,
+  gasBudget: 1_500_000_000n,
   executor: {
     signAndExecute: async (tx) =>
       toSuiTxResult(await client.signAndExecuteTransaction({ signer, transaction: tx, include: { effects: true, objectTypes: true } })),

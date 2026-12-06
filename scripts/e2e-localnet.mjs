@@ -93,7 +93,7 @@ const result = await deployToken({
   sender,
   feeMist: 1_000_000n,
   feeTreasury: '0x' + '9'.repeat(64),
-  gasBudget: 500_000_000n,
+  gasBudget: BigInt(process.env.E2E_GAS_BUDGET ?? '3000000000'),
   executor,
   onStep: (s) => steps.push(s),
 })
@@ -139,7 +139,7 @@ const fixed = await deployToken({
   sender,
   feeMist: 0n,
   feeTreasury: '0x' + '9'.repeat(64),
-  gasBudget: 500_000_000n,
+  gasBudget: BigInt(process.env.E2E_GAS_BUDGET ?? '3000000000'),
   executor,
 })
 if (fixed.treasuryCapId || fixed.metadataCapId) fail('a fixed supply with frozen metadata must have no TreasuryCap or MetadataCap')
@@ -173,7 +173,7 @@ const same = await deployToken({
   sender,
   feeMist: 0n,
   feeTreasury: '0x' + '9'.repeat(64),
-  gasBudget: 500_000_000n,
+  gasBudget: BigInt(process.env.E2E_GAS_BUDGET ?? '3000000000'),
   executor,
 })
 console.log(`equal constants published and verified: ${same.coinType}`)
@@ -200,7 +200,7 @@ try {
     sender,
     feeMist: 0n,
     feeTreasury: '0x' + '9'.repeat(64),
-    gasBudget: 500_000_000n,
+    gasBudget: BigInt(process.env.E2E_GAS_BUDGET ?? '3000000000'),
     executor: refusingOnce,
   })
   fail('a refused finalize did not raise DeployIncompleteError')

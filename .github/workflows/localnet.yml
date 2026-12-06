@@ -40,15 +40,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fsSLo /tmp/suiup.tgz "https://github.com/MystenLabs/suiup/releases/download/v0.0.14/suiup-Linux-musl-x86_64.tar.gz"
-          echo "c0b9fea95d52c4c5855478c3ee56e58e446614f32300dbd41fcc637a2e09878a  /tmp/suiup.tgz" | sha256sum -c -
+          curl -fsSLo /tmp/suiup.tgz "https://github.com/MystenLabs/suiup/releases/download/v0.1.1/suiup-Linux-musl-x86_64.tar.gz"
+          echo "9c5edde34ce0af8772f4e2e8be9ad959bebe481ad5d2a3dbe0a68fb183353685  /tmp/suiup.tgz" | sha256sum -c -
           mkdir -p "$HOME/.local/bin" && tar -xzf /tmp/suiup.tgz -C "$HOME/.local/bin" suiup
-          "$HOME/.local/bin/suiup" install sui@testnet-v1.81.0 --yes
+          "$HOME/.local/bin/suiup" install sui@testnet-v1.85.2 --yes
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           # The release asset suiup downloads is not checksum-verified by suiup itself: pin the binary (the
           # same one the other repos' CI pins).
           "$HOME/.local/bin/sui" --version
-          echo "c86c0481a44174dfa17af89e71292d6fba5df267c66722ae6797e8793a22f7f1  $HOME/.local/bin/sui" | sha256sum -c -
+          echo "b70c3be045c71eaa25d5c3b5958b0ec565ef111ff47dfa49ba049a411aedb6dd  $HOME/.local/bin/sui" | sha256sum -c -
 
       # The package's own dependencies (the end-to-end script imports the sources).
       - name: Install dependencies

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.19] - 2026-12-06
+
+- The template is `@meddleware/token-issuance-template-sui` 1.0.16, built with Sui CLI 1.85.2 (the module bytecode is byte-identical, `moduleSha256` da2cea81…; `artifact.ts` records toolchain 1.85.2 and the new source hash). CI's localnet check installs Sui 1.85.2.
+- **A package publish costs about 1.05 SUI of gas on current networks** (dry run on testnet and mainnet, 2026-12-06: 1.031 SUI computation + 0.019 SUI storage; it was 0.02 SUI). The docs and examples use `gasBudget: 1_500_000_000n`; a budget below the cost fails with `InsufficientGas`. `scripts/e2e-localnet.mjs` reads `E2E_GAS_BUDGET` (default 3 SUI).
+
 ## [0.0.18] - 2026-12-06
 
 ### Changed
