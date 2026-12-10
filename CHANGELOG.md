@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.20] - 2026-12-10
+
+### Fixed
+
+- Spelling (D117, FU-0064): The package `author` reads `Meddleware` (it read `MeddleWare`).
+
 ## [0.0.19] - 2026-12-06
 
 - The template is `@meddleware/token-issuance-template-sui` 1.0.16, built with Sui CLI 1.85.2 (the module bytecode is byte-identical, `moduleSha256` da2cea81…; `artifact.ts` records toolchain 1.85.2 and the new source hash). CI's localnet check installs Sui 1.85.2.

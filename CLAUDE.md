@@ -113,7 +113,7 @@ Every file has a header and every declaration a TSDoc comment (private declarati
 
 - The audit: [`docs/audit/token-issuance-client-audit.md`](docs/audit/token-issuance-client-audit.md).
 - How to propose a change: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- Consumers (both at `^0.0.16`): `token-issuance-ui` and `dev-site`; release them after this package. The Move template this package patches: `token-issuance-template-sui`.
+- Consumers (ranges are in their own `package.json`): `token-issuance-ui` and `dev-site`; release them after this package. The Move template this package patches: `token-issuance-template-sui`.
 
 ## Testing
 
